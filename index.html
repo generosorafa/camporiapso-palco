@@ -541,6 +541,145 @@
     .spotify-embed, .spotify-embed iframe{ min-height:352px; }
   }
 
+
+  /* ============ AÇÕES DE LOCALIZAÇÃO ============ */
+
+  .location-actions{
+    display:flex; justify-content:center; align-items:center; flex-wrap:wrap;
+    gap:8px; margin-top:16px;
+  }
+  .location-btn{
+    min-height:36px; padding:8px 11px; border-radius:999px;
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    font-family:'Inter',sans-serif; font-size:11px; font-weight:700;
+    letter-spacing:.01em; text-decoration:none; color:#f8edcf;
+    border:1px solid rgba(200,155,60,.52);
+    background:rgba(200,155,60,.075);
+    box-shadow:0 7px 20px rgba(0,0,0,.16);
+    transition:transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+  }
+  .location-btn svg{ width:15px; height:15px; flex:none; color:var(--gold-light); margin:0; }
+  .location-btn:hover{
+    transform:translateY(-2px);
+    border-color:var(--gold-light);
+    background:rgba(122,18,36,.58);
+    box-shadow:0 10px 26px rgba(0,0,0,.24);
+  }
+  .location-btn:focus-visible{ outline:2px solid var(--gold-light); outline-offset:3px; }
+  .info-location-actions{ margin-top:18px; }
+  @media (max-width:760px){
+    .info-location-actions{ gap:7px; }
+    .info-location-actions .location-btn{ padding:8px 10px; font-size:10.5px; }
+  }
+  @media (max-width:560px){
+    .info-location-actions{ flex-direction:column; align-items:stretch; width:min(190px,100%); margin:16px auto 0; }
+    .info-location-actions .location-btn{ width:100%; }
+  }
+
+
+  /* ============ MAPAS / TRÂNSITO ============ */
+  .traffic-live{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgba(200,155,60,.11), transparent 62%),
+      linear-gradient(180deg, #120d0b 0%, #0b0908 100%);
+    padding:96px 24px 100px;
+    border-top:1px solid rgba(200,155,60,.14);
+  }
+  .traffic-live::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(135deg, rgba(122,18,36,.10), transparent 38%, rgba(200,155,60,.04));
+  }
+  .traffic-inner{ max-width:1180px; margin:0 auto; position:relative; z-index:1; }
+  .traffic-head{ text-align:center; max-width:800px; margin:0 auto 38px; }
+  .traffic-head .eyebrow{ color:var(--gold-light); }
+  .traffic-head h2{
+    font-family:'Cinzel',serif; font-weight:700;
+    font-size:clamp(1.9rem,4vw,2.8rem); color:var(--parchment);
+    margin:13px 0 14px;
+  }
+  .traffic-head p{ color:#bbaa86; max-width:68ch; margin:0 auto; font-size:1rem; line-height:1.7; }
+
+  .traffic-maps-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:22px;
+  }
+  .traffic-card{
+    overflow:hidden;
+    border-radius:18px;
+    border:1px solid rgba(200,155,60,.34);
+    background:rgba(30,21,17,.78);
+    box-shadow:0 30px 80px rgba(0,0,0,.28);
+  }
+  .traffic-card-head{
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
+    padding:22px 24px 18px;
+    border-bottom:1px solid rgba(200,155,60,.18);
+    background:linear-gradient(180deg, rgba(122,18,36,.14), rgba(0,0,0,.04));
+  }
+  .traffic-platform{ display:flex; align-items:center; gap:13px; min-width:0; }
+  .traffic-platform-icon{
+    width:44px; height:44px; border-radius:50%; display:grid; place-items:center; flex:none;
+    color:var(--gold-light); border:1px solid rgba(200,155,60,.42); background:rgba(200,155,60,.07);
+  }
+  .traffic-platform-icon svg{ width:22px; height:22px; }
+  .traffic-platform strong{
+    display:block; font-family:'Cinzel',serif; color:var(--parchment);
+    font-size:1.05rem; letter-spacing:.025em;
+  }
+  .traffic-platform span{ display:block; margin-top:4px; color:#9f9072; font-size:.78rem; line-height:1.35; }
+  .traffic-badge{
+    display:inline-flex; align-items:center; gap:7px; flex:none;
+    font-family:'Inter',sans-serif; font-size:10px; font-weight:700; letter-spacing:.08em;
+    text-transform:uppercase; color:#d9c796;
+    border:1px solid rgba(200,155,60,.25); border-radius:999px; padding:7px 10px;
+    background:rgba(0,0,0,.17);
+  }
+  .traffic-badge.live::before{
+    content:""; width:7px; height:7px; border-radius:50%; background:#65c66b;
+    box-shadow:0 0 0 4px rgba(101,198,107,.10);
+  }
+  .traffic-map{ min-height:430px; background:#171514; }
+  .traffic-map iframe{ width:100%; height:100%; min-height:430px; display:block; border:0; }
+  .traffic-card-foot{
+    padding:20px 22px 22px;
+    border-top:1px solid rgba(200,155,60,.15);
+  }
+  .traffic-card-foot p{ color:#a9997a; font-size:.88rem; line-height:1.65; margin:0 0 16px; }
+  .traffic-route-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    min-height:44px; padding:10px 16px; border-radius:8px;
+    font-family:'Inter',sans-serif; font-weight:700; font-size:12.5px; text-decoration:none;
+    color:#fff5dc; border:1px solid rgba(200,155,60,.58);
+    background:linear-gradient(180deg, rgba(122,18,36,.90), rgba(87,12,27,.96));
+    box-shadow:0 10px 25px rgba(0,0,0,.22);
+    transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .traffic-route-btn.secondary{ background:rgba(200,155,60,.08); color:#f1dfb0; }
+  .traffic-route-btn svg{ width:17px; height:17px; }
+  .traffic-route-btn:hover{ transform:translateY(-2px); border-color:var(--gold-light); box-shadow:0 14px 30px rgba(0,0,0,.30); }
+  .traffic-route-btn:focus-visible{ outline:2px solid var(--gold-light); outline-offset:3px; }
+  .traffic-note{ text-align:center; margin:20px auto 0; color:#756a58; font-size:11px; max-width:820px; line-height:1.6; }
+
+  @media (max-width:900px){
+    .traffic-maps-grid{ grid-template-columns:1fr; }
+    .traffic-map, .traffic-map iframe{ min-height:440px; }
+  }
+  @media (max-width:560px){
+    .traffic-live{ padding:72px 14px 76px; }
+    .traffic-head{ margin-bottom:28px; }
+    .traffic-maps-grid{ gap:16px; }
+    .traffic-card{ border-radius:14px; }
+    .traffic-card-head{ padding:18px 17px 15px; align-items:flex-start; }
+    .traffic-platform-icon{ width:40px; height:40px; }
+    .traffic-badge{ font-size:9px; padding:6px 8px; }
+    .traffic-map, .traffic-map iframe{ min-height:390px; }
+    .traffic-card-foot{ padding:17px; }
+    .traffic-route-btn{ width:100%; }
+  }
+
 </style>
 </head>
 <body>
@@ -597,6 +736,16 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
       <p class="label">Local</p>
       <p class="value">Araçoiaba da<br>Serra · SP</p>
+      <div class="location-actions info-location-actions" aria-label="Rotas para o local do Campori">
+          <a class="location-btn" href="https://www.google.com/maps/dir//CTA+-+Centro+de+Treinamento+Adventista+%2F+Ara%C3%A7oiaba+da+Serra+-+Estrada+de+Aparecida,+222,+Ara%C3%A7oiaba+da+Serra+-+SP,+18190-000/@-23.5214989,-47.6071227,13z/data=!4m16!1m7!3m6!1s0x94c5ec422479b58d:0x775410e76c814680!2sCTA+-+Centro+de+Treinamento+Adventista+%2F+Ara%C3%A7oiaba+da+Serra!8m2!3d-23.499688!4d-47.6623579!16s%2Fg%2F11c328yg2b!4m7!1m0!1m5!1m1!1s0x94c5ec422479b58d:0x775410e76c814680!2m2!1d-47.6623304!2d-23.4996852?entry=ttu&amp;g_ep=EgoyMDI2MDgwNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Abrir rota para o XI Campori APSo no Google Maps">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.1 7-12.3A7 7 0 0 0 5 9.7C5 14.9 12 22 12 22Z"/><circle cx="12" cy="9.7" r="2.4"/></svg>
+            <span>Google Maps</span>
+          </a>
+          <a class="location-btn" href="https://ul.waze.com/ul?place=ChIJjbV5JELsxZQRgEaBbOcQVHc&amp;ll=-23.49968800%2C-47.66235790&amp;navigate=yes&amp;utm_campaign=default&amp;utm_source=waze_website&amp;utm_medium=lm_share_location" target="_blank" rel="noopener noreferrer" aria-label="Abrir o local do XI Campori APSo no Waze">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5h8.5a5.5 5.5 0 0 0 0-11H9A6 6 0 0 0 3 13.5c0 1.8.8 3.5 2 4.6v2.4l2.5-2Z"/><circle cx="9" cy="12.5" r=".7" fill="currentColor" stroke="none"/><circle cx="14" cy="12.5" r=".7" fill="currentColor" stroke="none"/><circle cx="8" cy="20" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg>
+            <span>Waze</span>
+          </a>
+        </div>
     </div>
     <div class="info-card">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3L4 6v15h16V6l-4-3M8 3h8M8 3v6M16 3v6M4 6h16"/></svg>
@@ -727,6 +876,88 @@
     </div>
 
     <p class="music-note reveal">Escolha sua plataforma preferida e compartilhe a música oficial com seu clube.</p>
+  </div>
+</section>
+
+
+
+<section class="traffic-live" id="transito">
+  <div class="traffic-inner">
+    <div class="traffic-head reveal">
+      <p class="eyebrow">Antes de pegar a estrada</p>
+      <h2>Confira o local e o trânsito para o Campori</h2>
+      <p>Use o Waze para acompanhar a situação do trânsito na região e o Google Maps para visualizar o CTA — Centro de Treinamento Adventista em Araçoiaba da Serra. Escolha o aplicativo que preferir para abrir sua rota.</p>
+    </div>
+
+    <div class="traffic-maps-grid">
+      <article class="traffic-card reveal">
+        <div class="traffic-card-head">
+          <div class="traffic-platform">
+            <div class="traffic-platform-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/>
+                <circle cx="12" cy="9" r="2.4"/>
+              </svg>
+            </div>
+            <div><strong>Waze</strong><span>Trânsito na região do Campori</span></div>
+          </div>
+          <span class="traffic-badge live">Mapa ao vivo</span>
+        </div>
+        <div class="traffic-map">
+          <iframe
+            src="https://embed.waze.com/iframe?zoom=16&amp;lat=-23.499688&amp;lon=-47.662358&amp;ct=livemap"
+            title="Mapa ao vivo do Waze — XI Campori APSo"
+            width="600"
+            height="450"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="traffic-card-foot">
+          <p>Veja as condições próximas ao local e abra o Waze para calcular a melhor rota a partir da sua localização.</p>
+          <a class="traffic-route-btn" href="https://ul.waze.com/ul?place=ChIJjbV5JELsxZQRgEaBbOcQVHc&amp;ll=-23.49968800%2C-47.66235790&amp;navigate=yes&amp;utm_campaign=default&amp;utm_source=waze_website&amp;utm_medium=lm_share_location" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>
+            Abrir rota no Waze
+          </a>
+        </div>
+      </article>
+
+      <article class="traffic-card reveal">
+        <div class="traffic-card-head">
+          <div class="traffic-platform">
+            <div class="traffic-platform-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18 3.5 20.5V6L9 3.5l6 2.5 5.5-2.5V18L15 20.5 9 18Z"/>
+                <path d="M9 3.5V18M15 6v14.5"/>
+              </svg>
+            </div>
+            <div><strong>Google Maps</strong><span>Localização do CTA em Araçoiaba da Serra</span></div>
+          </div>
+          <span class="traffic-badge">Mapa do local</span>
+        </div>
+        <div class="traffic-map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58532.89384393729!2d-47.60712272182616!3d-23.521498943486044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c5ec422479b58d%3A0x775410e76c814680!2sCTA%20-%20Centro%20de%20Treinamento%20Adventista%20%2F%20Ara%C3%A7oiaba%20da%20Serra!5e0!3m2!1spt-BR!2sbr!4v1786107668692!5m2!1spt-BR!2sbr"
+            title="Google Maps — CTA Centro de Treinamento Adventista de Araçoiaba da Serra"
+            width="600"
+            height="450"
+            style="border:0;"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+        </div>
+        <div class="traffic-card-foot">
+          <p>Visualize o ponto do evento no Google Maps e abra o aplicativo para iniciar sua navegação até o CTA.</p>
+          <a class="traffic-route-btn secondary" href="https://share.google/zeuoaMb2kYdiufpMP" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>
+            Abrir no Google Maps
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <p class="traffic-note reveal">As condições de trânsito e as rotas são fornecidas pelos respectivos serviços e podem mudar em tempo real.</p>
   </div>
 </section>
 
@@ -967,3 +1198,4 @@
 
 </body>
 </html>
+
